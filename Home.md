@@ -2,6 +2,8 @@
 
 Welcome to the BotzGuildz wiki! This mod adds a full guild system to your Minecraft Forge 1.20.1 server.
 
+> **v1.5.2** — All economy and guild chest GUIs now use a custom fantasy theme (midnight-blue background, antique-gold frame, gradient header). Currency amounts in GUIs are displayed in abbreviated form: **GB / GCh / GT / GC / GM / GS**.
+
 ---
 
 ## Pages
@@ -13,10 +15,10 @@ Welcome to the BotzGuildz wiki! This mod adds a full guild system to your Minecr
 - **[Guild Vault](Guild-Commands#guild-vault)** — Shared item storage for all guild members
 
 ### Economy
-- **[Bank & Economy](Bank-and-Economy)** — Personal bank, guild treasury, and currency integration
-- **[Auction House](Auction-House)** — Server-wide fixed-price and timed auctions
-- **[Shops](Shops)** — Player and guild storefronts backed by physical chests
-- **[Bounties](Bounties)** — Player bounties and guild item-collection bounties
+- **[Bank & Economy](Bank-and-Economy)** — Personal bank (`/bank`), guild treasury, and currency integration
+- **[Auction House](Auction-House)** — Server-wide fixed-price and timed auctions (`/ah`)
+- **[Shops](Shops)** — Player and guild storefronts backed by physical chests (`/shop`, `/guild shop`)
+- **[Bounties](Bounties)** — Player bounties (`/bounty`) and guild item-collection bounties (`/guild bounty`)
 
 ### Combat
 - **[Wars](Wars)** — Guild vs guild PvP with wagers and arena battles
