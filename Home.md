@@ -9,7 +9,14 @@ Welcome to the BotzGuildz wiki! This mod adds a full guild system to your Minecr
 ### Core Systems
 - **[Guild Commands](Guild-Commands)** — Create, manage, and interact with guilds
 - **[Ranks & Permissions](Ranks-and-Permissions)** — Custom rank tiers and permission nodes
-- **[Bank & Economy](Bank-and-Economy)** — Shared guild bank and currency integration
+- **[Missions](Missions)** — Daily shared guild quests (Kill / Mine / Collect)
+- **[Guild Vault](Guild-Commands#guild-vault)** — Shared item storage for all guild members
+
+### Economy
+- **[Bank & Economy](Bank-and-Economy)** — Personal bank, guild treasury, and currency integration
+- **[Auction House](Auction-House)** — Server-wide fixed-price and timed auctions
+- **[Shops](Shops)** — Player and guild storefronts backed by physical chests
+- **[Bounties](Bounties)** — Player bounties and guild item-collection bounties
 
 ### Combat
 - **[Wars](Wars)** — Guild vs guild PvP with wagers and arena battles
@@ -22,7 +29,7 @@ Welcome to the BotzGuildz wiki! This mod adds a full guild system to your Minecr
 - **[Leaderboards](Leaderboards)** — Guild and player rankings
 
 ### Integrations & Other
-- **[Alliances](Alliances)** — Mutual partnerships between guilds
+- **[Alliances](Alliances)** — Mutual partnerships, shared chat channel, and ally teleport
 - **[FTB Integration](FTB-Integration)** — FTB Teams/Chunks/Quests sync and chunk claim upgrades
 - **[Configuration](Configuration)** — Server config reference (`botzguildz-server.toml`)
 
@@ -35,6 +42,7 @@ Welcome to the BotzGuildz wiki! This mod adds a full guild system to your Minecr
 | Minecraft | 1.20.1 |
 | Forge | 47.4.16+ |
 | Java | 17+ |
+| Create: Numismatics *(optional)* | Any compatible version |
 | FTB Teams *(optional)* | Any compatible version |
 | FTB Chunks *(optional)* | Any compatible version |
 | FTB Quests *(optional)* | Any compatible version |
@@ -50,9 +58,13 @@ Welcome to the BotzGuildz wiki! This mod adds a full guild system to your Minecr
 - A **Home** teleport location
 - **Ranks** with customizable permissions
 - **Upgrades** that unlock gameplay features
+- **Missions** — shared daily quests that reward currency and XP
+- **Vault** — a shared item chest accessible to all members
 
 **Upgrades** are purchased from the guild bank and persist forever. Many upgrades are required to unlock other features (e.g., the `ALLIANCE` upgrade is required before `/guild ally` works).
 
 **Wars** are declared between guilds and can be fought in the open world or in the dedicated arena dimension. The loser's bank wager is transferred to the winner.
 
 **Raids** are separate from guild wars — any party of players can form a raid group and fight boss-tier mobs, with drops split proportionally based on damage dealt.
+
+**Economy** features include a server-wide Auction House, player and guild shops backed by physical chests, player bounties (auto-paid on kill), and guild item-collection bounties.

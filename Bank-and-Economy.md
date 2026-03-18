@@ -1,88 +1,121 @@
 # Bank & Economy
 
-The guild bank is a shared currency pool that funds upgrades, wars, and alliances.
+BotzGuildz has a layered economy: a personal wallet, a guild treasury, and a full market ecosystem (Auction House, player/guild shops, and bounties). All systems share the same currency.
 
 ---
 
 ## Currency
 
-By default the mod uses a built-in currency system. If **Numismatics** is installed on the server it will use that mod's currency instead.
+By default the mod uses gold ingots as physical currency. If **Create: Numismatics** is installed it will use that mod's coin system automatically.
 
 | Config Key | Default | Description |
 |---|---|---|
 | `CURRENCY_NAME` | `"Guild Coins"` | Display name used in messages |
-| `CURRENCY_SYMBOL` | `"GC"` | Short symbol used in UI |
-| `CURRENCY_ITEM` | `minecraft:gold_ingot` | Physical item that represents 1 coin |
-| `MAX_BANK_BALANCE` | 1,000,000 | Maximum coins the bank can hold |
+| `CURRENCY_SYMBOL` | `"GC"` | Short symbol used in the UI |
+| `CURRENCY_ITEM` | `minecraft:gold_ingot` | Physical item that represents 1 coin (ignored when Numismatics is active) |
+
+### Denomination Notation
+When entering amounts you can use shorthand denominations:
+
+| Suffix | Value | Example |
+|---|---|---|
+| `b` / `bit` | 1 | `64b` = 64 |
+| `ch` / `chip` | 8 | `2ch` = 16 |
+| `t` / `token` | 64 | `1t` = 64 |
+| `c` / `coin` | 512 | `1c` = 512 |
+| `m` / `mark` | 4,096 | `1m` = 4,096 |
+| `s` / `seal` | 32,768 | `1s` = 32,768 |
+
+Mixed notation is supported: `1s 2m 3c` = 32,768 + 8,192 + 1,536 = **42,496**.
 
 ---
 
 ## Earning Currency
 
-Players earn currency automatically:
-
 | Source | Default Amount |
 |---|---|
-| Logging in | 5 coins |
-| Killing a player | 10 coins (to killer) + XP for guild |
-
-These values are set in `botzguildz-server.toml`.
+| Logging in (daily) | 5 coins to personal wallet |
+| Killing a player | 10 coins to personal wallet |
+| Completing a guild mission | Configurable reward |
+| Selling items at the Auction House | Sale price minus listing fee |
+| Running a player/guild shop | Price per item sold |
+| Collecting a bounty | Total bounty amount on the target |
 
 ---
 
-## Bank Commands
+## Personal Bank (`/bank`)
 
-### `/guild bank balance`
-Shows three values:
-- **Total balance** — all coins in the bank
+Every player has a personal wallet that holds currency independently of the guild.
+
+### `/bank`
+Opens the Personal Bank GUI showing your current balance with deposit/withdraw tier buttons.
+
+### `/bank pay <player> <amount>`
+Transfers currency directly to another player's wallet.
+- Both players must be online
+- Example: `/bank pay Steve 500`
+
+### `/bank donate <amount>`
+Moves currency from your wallet into your guild's bank.
+- Fails if you are not in a guild
+- Fails if the deposit would exceed the guild bank cap
+
+---
+
+## Guild Bank (`/guild bank`)
+
+The guild bank is a shared treasury used for upgrades, wars, and other guild expenses.
+
+### `/guild bank` or `/guild bank balance`
+Opens the Guild Bank GUI, or shows the balance in chat:
+- **Total balance** — all coins in the treasury
 - **Escrowed** — coins locked for an active war wager (cannot be withdrawn)
-- **Available** — total minus escrowed (usable balance)
+- **Available** — spendable balance (total minus escrowed)
 
 ### `/guild bank deposit <amount>`
-Deposits coins from your personal wallet into the guild bank.
-- Fails if the deposit would exceed `MAX_BANK_BALANCE`
+Deposits coins from your wallet into the guild bank.
+- Accepts denomination shorthand (e.g. `1m`)
+- Fails if deposit would exceed `MAX_BANK_BALANCE`
 - Logged in the guild activity log
 
 ### `/guild bank deposit all`
-Deposits everything you have up to the bank cap. Any excess stays with you.
+Deposits your entire wallet up to the bank cap. Any excess remains with you.
 
 ### `/guild bank withdraw <amount>`
 Withdraws coins from the guild bank to your wallet.
 - **Requires:** `MANAGE_BANK` permission
 - Cannot withdraw escrowed (war-locked) funds
+- Logged in the guild activity log
 
 ---
 
-## Bank Cap Upgrades
+## Bank Cap & Upgrades
 
-The bank cap can be increased by purchasing Economy upgrades:
+The default maximum guild bank balance is 1,000,000. This can be raised with Economy upgrades:
 
 | Upgrade | Effect |
 |---|---|
 | `BANK_CAP_I` | Bank cap ×2 (default: 2,000,000) |
 | `BANK_CAP_II` | Bank cap ×3 (default: 3,000,000) |
 
-Both upgrades can be active simultaneously for a ×3 multiplier on the base cap.
+Both upgrades can be active simultaneously for a ×3 total multiplier.
 
 ---
 
 ## War Escrow
 
-When a war is declared, both guilds' wagers are **escrowed** — locked and unavailable for withdrawal. The escrow releases automatically when the war ends:
+When a war is declared, both guilds' wagers are **escrowed** — locked and unavailable for withdrawal until the war resolves:
 
-- **Winner:** Receives both guilds' escrowed amounts (net gain = opponent's wager)
+- **Winner:** Receives both escrowed amounts
 - **Loser:** Loses their escrowed wager
-- **Forfeit with `REDUCED_LOSS` upgrade:** Loser pays only 75% of their wager; 25% is returned
-
----
-
-## Upgrade Costs
-
-Upgrades are purchased directly from the guild bank. Cost is defined per upgrade in the datapack JSON. See [Upgrade System](Upgrade-System) for details.
+- **Forfeit with `REDUCED_LOSS` upgrade:** Loser pays only 75%; 25% is returned
 
 ---
 
 ## See Also
+- [Auction House](Auction-House) — Server-wide item marketplace
+- [Shops](Shops) — Player and guild storefronts
+- [Bounties](Bounties) — Player and guild bounty systems
 - [Upgrade System](Upgrade-System)
 - [Wars](Wars)
 - [Configuration](Configuration)

@@ -56,13 +56,16 @@ Grants or revokes a permission from a rank.
 
 | Permission | What it allows |
 |---|---|
-| `INVITE` | Invite players to the guild |
+| `INVITE` | Invite players and accept/deny join requests |
 | `KICK` | Remove members from the guild |
-| `SET_HOME` | Set the guild home teleport |
+| `SET_HOME` | Set the guild home teleport location |
 | `MANAGE_RANKS` | Create, delete, rename ranks; assign permissions; set player ranks |
-| `MANAGE_BANK` | Withdraw from the guild bank |
+| `MANAGE_BANK` | Withdraw from the guild bank; manage guild shop listings |
+| `MANAGE_BOUNTIES` | Post and cancel guild item-collection bounties |
 | `MANAGE_UPGRADES` | Purchase guild upgrades |
-| `MANAGE_ALLIES` | Send, accept, and break alliances |
+| `MANAGE_ALLIES` | Send, accept, break alliances; toggle ally chat |
+| `MANAGE_VAULT` | Withdraw items from the Guild Vault |
+| `MANAGE_MISSIONS` | Force-refresh guild missions early via the GUI |
 | `DECLARE_WAR` | Declare, accept, deny, or forfeit wars |
 | `TOGGLE_FF` | Toggle friendly fire on/off |
 
@@ -87,8 +90,8 @@ A common setup for a large server guild:
 ```
 Leader     (1000) — All perms
 Co-Leader  (900)  — All except MANAGE_RANKS
-Officer    (300)  — KICK, DECLARE_WAR, MANAGE_ALLIES, TOGGLE_FF, SET_HOME
-Sergeant   (200)  — INVITE, SET_HOME, MANAGE_BANK
+Officer    (300)  — KICK, DECLARE_WAR, MANAGE_ALLIES, TOGGLE_FF, SET_HOME, MANAGE_BANK, MANAGE_BOUNTIES
+Sergeant   (200)  — INVITE, SET_HOME, MANAGE_VAULT
 Member     (100)  — INVITE, SET_HOME
 Recruit    (50)   — (no permissions)
 ```
@@ -99,5 +102,7 @@ To set this up:
 /guild rank create Sergeant 200
 /guild rank setperm Co-Leader KICK true
 /guild rank setperm Co-Leader DECLARE_WAR true
+/guild rank setperm Officer MANAGE_BOUNTIES true
+/guild rank setperm Sergeant MANAGE_VAULT true
 ... (etc)
 ```
